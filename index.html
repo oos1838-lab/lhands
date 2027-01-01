@@ -1,50 +1,26 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8">
-<title>런던의 손</title><meta name="robots" content="noindex,nofollow">
+<html lang="ko"><head><meta charset="utf-8"><title>런던의 손</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="런던의 손"><meta name="theme-color" content="#0b0c10">
-<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="런던의 손">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="app.webmanifest" crossorigin="use-credentials"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b0b0d">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#0b0c10;color:#f1efe9;font:17px/1.5 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block;background:#0b0c10;touch-action:none;outline:none}
-#cover,#turn{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding:max(20px,env(safe-area-inset-top)) max(8vw,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(8vw,env(safe-area-inset-left));background:#0b0c10;z-index:3;overflow:auto}
-h1{font-size:clamp(34px,9vmin,60px);line-height:1.05;margin:0 0 10px;letter-spacing:-.02em}p{margin:0 0 18px;max-width:34em;color:#c9c5bb}
-#bar{height:6px;background:#2a2c33;border-radius:3px;max-width:420px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#e2a63b}
-#msg{margin-top:12px;font-size:15px;color:#c9c5bb;overflow-wrap:anywhere}button,input{font:600 19px/1.2 inherit;font-family:inherit;border-radius:10px;min-height:56px;padding:14px 26px;border:0}button{color:#0b0c10;background:#e2a63b}#go{align-self:flex-start}
-#pw{display:flex;gap:10px;flex-wrap:wrap}input{background:#1b1d24;color:#f1efe9;border:2px solid #595d69;width:min(260px,100%);-webkit-user-select:text;user-select:text}input:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}[hidden]{display:none!important}
-#turn{display:none;align-items:center;text-align:center;z-index:4}@media(orientation:portrait) and (max-width:900px){body.on #turn{display:flex}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;background:#000;color:#eee7da;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden;position:fixed;inset:0;touch-action:none;overscroll-behavior:none}
+#pic,#touch{position:absolute;inset:0}#pic video{width:100%!important;height:100%!important;object-fit:contain;pointer-events:none}#touch{z-index:2}
+#menu{position:absolute;z-index:4;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:48px;height:38px;border:0;border-radius:9px;background:rgba(10,10,12,.45);padding:0}#menu i{display:block;width:18px;height:2px;background:#eee7da;margin:4px auto;opacity:.85}
+#out{position:absolute;z-index:4;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:none;height:44px;padding:0 18px;border:0;border-radius:10px;background:rgba(10,10,12,.62);color:#fff;font-size:16px}
+#talk{position:absolute;z-index:5;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(620px,62vw);display:none;gap:8px}#talk.on{display:flex}
+#say{flex:1;min-width:0;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(8,8,10,.86);color:#fff;font-size:17px;padding:0 14px;-webkit-user-select:text;user-select:text;outline:none}#say:focus{border-color:#b8292099}
+#talk button{height:44px;border:0;border-radius:10px;padding:0 15px;font-size:16px;color:#fff;background:#a3201a;white-space:nowrap}#talk #leave{background:rgba(30,30,34,.9)}
+#cover{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;flex-direction:column;background:#0b0b0d;padding:24px;text-align:center}#cover.on{display:flex}#cover h1{font-size:34px;margin:0 0 8px;letter-spacing:-.02em}#msg{font-size:16px;opacity:.8;min-height:24px}
+#go{margin-top:22px;border:0;border-radius:12px;background:#a3201a;color:#fff;font-size:19px;padding:14px 38px}#pw{display:none;gap:8px;margin-top:20px}#pw input{height:48px;width:220px;border-radius:12px;border:1px solid #444;background:#17171b;color:#fff;font-size:17px;padding:0 14px;-webkit-user-select:text;user-select:text}#pw button{height:48px;border:0;border-radius:12px;background:#a3201a;color:#fff;font-size:17px;padding:0 20px}#how{margin-top:26px;font-size:14px;line-height:1.75;opacity:.62;max-width:560px}
+#turn{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:#0b0b0d;font-size:19px;text-align:center;padding:30px;line-height:1.6}
+@media (orientation:portrait) and (pointer:coarse){#turn{display:flex}}
 </style></head><body>
-<canvas id="c" tabindex="-1"></canvas>
-<div id="cover"><h1>런던의 손</h1><p id="hint"></p>
-<form id="pw" hidden><input id="word" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="비밀번호" aria-label="비밀번호"><button>열기</button></form>
-<div id="bar" hidden><i></i></div><div id="msg" role="status"></div><button id="go" hidden>시작하기</button></div>
-<div id="turn"><h1>폰을 가로로 돌려 주세요</h1><p>화면이 안 돌아가면 제어 센터에서 화면 회전 잠금을 꺼 주세요.</p></div>
-<script src="loader.js"></script>
-<script>
-const M={"ver":"0f0e5ede","salt":"cTMobr7xNQLe7gIOVBRJ0A==","rounds":600000,"check":"CuAOSSVc6sGMFFuD4ORcgrCpJOWkptfYjR5UODZ2","files":[{"url":"0f0e5ede-0.bin","kind":"data","size":15000028},{"url":"0f0e5ede-1.bin","kind":"data","size":15000028},{"url":"0f0e5ede-2.bin","kind":"data","size":12769479},{"url":"0f0e5ede-3.bin","kind":"wasm","size":9011544},{"url":"0f0e5ede-4.bin","kind":"js","size":74892}]};const $=i=>document.getElementById(i),fill=document.querySelector('#bar i'),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),say=t=>$('msg').textContent=t;
-const store='game-'+M.ver,total=M.files.reduce((a,f)=>a+f.size,0);let got=0;const show=f=>fill.style.width=Math.min(100,f*100)+'%';
-// the key (not the password) stays in this phone's own storage
-const db=()=>new Promise((y,n)=>{const r=indexedDB.open('lh',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});
-const kv=async(m,...a)=>{try{const d=await db();return await new Promise((y,n)=>{const q=d.transaction('k','readwrite').objectStore('k')[m](...a);q.onsuccess=()=>y(q.result);q.onerror=()=>n(q.error)})}catch{return null}};
-const open=async(k,buf)=>{const u=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},k,u.subarray(12))};
-const good=async k=>{try{await open(k,b64(M.check));return true}catch{return false}};
-const derive=async w=>crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(M.salt),iterations:M.rounds,hash:'SHA-256'},await crypto.subtle.importKey('raw',new TextEncoder().encode(w),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
-async function grab(f,c){let r=c&&await c.match(f.url);if(r){got+=f.size;show(got/total*.7);return r.arrayBuffer()}
- r=await fetch(f.url);if(!r.ok)throw new Error('파일을 받을 수 없습니다 ('+r.status+')');const rd=r.body.getReader(),u=new Uint8Array(f.size);let n=0;for(;;){const{done,value}=await rd.read();if(done)break;u.set(value,n);n+=value.length;got+=value.length;show(got/total*.7);say('폰에 저장하는 중 '+Math.round(got/1048576)+' / '+Math.round(total/1048576)+' MB')}
- if(n!==f.size)throw new Error('받다가 끊겼습니다. 다시 켜 주세요');if(c)await c.put(f.url,new Response(u));return u.buffer}
-async function run(key){$('pw').hidden=true;$('bar').hidden=false;$('hint').textContent='왼손 엄지로 걷고, 오른손 엄지로 둘러보고, 단추로 훔치고 사라지세요.';say('불러오는 중');
- try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});let c=null;try{c=await caches.open(store)}catch{}
- const out={data:[],wasm:[],js:[]};for(const f of M.files)out[f.kind].push(new Blob([await open(key,await grab(f,c))],{type:f.kind==='js'?'text/javascript':'application/octet-stream'}));
- let kept=false;try{kept=!!c&&(await c.keys()).length>=M.files.length;if(kept)for(const n of await caches.keys())if(n.startsWith('game-')&&n!==store)await caches.delete(n)}catch{}
- const url=k=>URL.createObjectURL(new Blob(out[k],{type:out[k][0].type}));say('거리를 준비하는 중');
- const u=await createUnityInstance($('c'),{dataUrl:url('data'),frameworkUrl:url('js'),codeUrl:url('wasm'),streamingAssetsUrl:'StreamingAssets',companyName:'bmome',productName:'LondonHands',productVersion:'1.0',devicePixelRatio:Math.min(2,window.devicePixelRatio||1),showBanner:(m,t)=>{if(t==='error')say(m)}},f=>show(.7+f*.3));
- window.unity=u;$('bar').hidden=true;const sw=navigator.serviceWorker&&(await Promise.race([navigator.serviceWorker.ready,new Promise(r=>setTimeout(r,4000))]));window.saved=kept&&!!sw;say(window.saved?'폰에 저장됐습니다. 인터넷 없이도 켜집니다.':'폰에 저장하지 못했습니다. 켤 때 인터넷이 필요합니다.');$('go').hidden=false;
- $('go').onclick=()=>{$('cover').hidden=true;try{const A=u.Module.WEBAudio;A&&A.audioContext&&A.audioContext.resume()}catch{}$('c').focus()}
- }catch(e){say('불러오지 못했습니다: '+String(e&&e.message||e).slice(0,140))}}
-(async()=>{if(navigator.serviceWorker)navigator.serviceWorker.register('sw.js').catch(()=>{});
- const home=navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;if(home||!/iPhone|iPad/.test(navigator.userAgent))document.body.className='on';
- const k=await kv('get','key');if(k&&await good(k))return run(k);$('pw').hidden=false;
- $('hint').textContent=!home&&/iPhone|iPad/.test(navigator.userAgent)?'먼저 공유 버튼을 누르고 「홈 화면에 추가」를 하세요. 비밀번호는 홈 화면 아이콘으로 켠 다음 넣으세요.':'비밀번호는 처음 한 번만 넣으면 됩니다.';
- $('pw').onsubmit=async e=>{e.preventDefault();say('확인하는 중');const key=await derive($('word').value.trim().toLowerCase());if(!await good(key))return say('비밀번호가 다릅니다.');$('word').value='';$('word').blur();document.body.className='on';await kv('put',key,'key');run(key)}})();
-for(const t of['gesturestart','contextmenu','dblclick'])document.addEventListener(t,e=>e.preventDefault());
-</script></body></html>
+<div id="pic"></div><div id="touch"></div>
+<button id="menu" aria-label="메뉴"><i></i><i></i><i></i></button>
+<button id="out">내리기</button>
+<form id="talk" autocomplete="off"><input id="say" enterkeyhint="send" autocapitalize="off" autocorrect="off" maxlength="300"><button type="submit">말하기</button><button type="button" id="leave">그만</button></form>
+<div id="cover" class="on"><h1>런던의 손</h1><div id="msg"></div><form id="pw"><input id="pwi" type="password" placeholder="비밀번호" autocomplete="current-password"><button>들어가기</button></form><button id="go">시작</button><div id="how">톡 누르기: 그쪽으로 가기, 말 걸기, 집기<br>길게 누르기: 할 수 있는 일 보기<br>한 손가락으로 끌기: 둘러보기 &nbsp; 두 손가락: 가까이, 멀리</div></div>
+<div id="turn">폰을 가로로 돌려 주세요<br>돌아가지 않으면 제어 센터에서 화면 방향 잠금을 풀어 주세요</div>
+<script src="app.js?41236D7065"></script></body></html>
